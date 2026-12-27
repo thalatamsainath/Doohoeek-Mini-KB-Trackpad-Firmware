@@ -3,6 +3,7 @@ import SwiftUI
 enum ProjectInfo {
     static let repository = URL(string: "https://github.com/thalatamsainath/Doohoeek-Mini-KB-Trackpad-Firmware")!
     static let issues = repository.appending(path: "issues")
+    static let support = URL(string: "https://buymeacoffee.com/thalatamsainath")!
 
     static var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -43,6 +44,9 @@ struct AboutView: View {
                     }
                     Link(destination: ProjectInfo.issues) {
                         Label("Report a Problem", systemImage: "exclamationmark.bubble")
+                    }
+                    Link(destination: ProjectInfo.support) {
+                        Label("Buy Me a Coffee", systemImage: "cup.and.saucer")
                     }
                 }
 

@@ -1,12 +1,16 @@
 # K31 Keyboard: Custom Firmware and Studio
 
+<a href="https://buymeacoffee.com/thalatamsainath"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="45"></a>
+
+**Get the keyboard:** [Doohoeek Mini Bluetooth Keyboard with Trackpad on Amazon UK](https://www.amazon.co.uk/dp/B0HFVPCQ43)
+
 Custom firmware and configuration apps for the **Doohoeek Mini Foldable Bluetooth Keyboard with Trackpad** (board `K31`, PixArt `PAR2860QN`).
 
 It adds Mac and iPhone trackpad gestures, pinch to zoom, a programmable Touch Bar, steadier scrolling and a third Bluetooth channel. Everything is adjustable over Bluetooth, and you can return to the original firmware at any time.
 
 > [!WARNING]
 > **Flashing firmware can permanently disable your keyboard. You do this at your own risk.**
-> - **Only for board `K31`** with stock firmware `K31_DEUK_02` (checksum `0xD0F3`). Other keyboards use the same chip with different wiring, and this firmware can stop them from connecting.
+> - **Only for board `K31`** with stock firmware `K31_DEUK_02` (checksum `0xD0F3`). Other keyboards use the same chip with different wiring, and this firmware can stop them from connecting. Sellers can change the hardware without changing the listing, so check yours first.
 > - **There is no USB recovery.** The USB-C port only charges. The original firmware in the keyboard's second memory bank is your only way back.
 > - **Always install from the original firmware**, never over another custom build, so that copy is preserved. K31 Studio for iOS does this for you.
 

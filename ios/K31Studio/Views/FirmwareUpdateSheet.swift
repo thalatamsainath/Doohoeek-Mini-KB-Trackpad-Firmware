@@ -4,11 +4,13 @@ import UniformTypeIdentifiers
 struct FirmwareUpdateSheet: View {
     @Environment(KeyboardModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
 
     @State private var selectedImage: FirmwareImage?
     @State private var imageError: String?
     @State private var showsFileImporter = false
     @State private var confirmsFlash = false
+    @State private var showsThanks = false
 
     var body: some View {
         @Bindable var model = model
@@ -76,7 +78,11 @@ struct FirmwareUpdateSheet: View {
             .alert("Install Firmware on K31?", isPresented: $confirmsFlash) {
                 Button("Install Firmware") {
                     if let selectedImage {
-                        Task { await model.performOtaFlash(image: selectedImage) }
+                        Task {
+                            await model.performOtaFlash(image: selectedImage)
+                            // A failed settings restore reports its own alert, which matters more.
+                            if case .completed = model.otaStep, model.errorMessage == nil { showsThanks = true }
+                        }
                     }
                 }
                 Button("Cancel", role: .cancel) {}
@@ -84,6 +90,12 @@ struct FirmwareUpdateSheet: View {
                 if let selectedImage {
                     Text("Keep your K31 unfolded and nearby for about 30 seconds. Stock firmware K31_DEUK_02 stays preserved in Bank 1, and every 4 KB block is checksum-verified before commit (\(selectedImage.softwareRevision), \(String(format: "0x%04X", selectedImage.sum16))).")
                 }
+            }
+            .alert("Firmware Installed", isPresented: $showsThanks) {
+                Button("Buy Me a Coffee") { openURL(ProjectInfo.support) }
+                Button("Not Now", role: .cancel) {}
+            } message: {
+                Text("Your K31 is ready to use. K31 Studio is free. If you find it useful, you can support its development.")
             }
         }
         .keyboardProblemAlert()

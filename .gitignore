@@ -1,0 +1,27 @@
+# Build & compiler artifacts
+*.o
+*.d
+*.elf
+*.map
+*.log
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Compiled macOS Swift / C CLI tools (build with `make tools`)
+studio/k31_ble_bridge
+tools/ble/ota_flash
+tools/ble/preflight_0x27
+tools/ble/scan_probe
+tools/ble/bat_diag
+tools/ble/restore_bank1
+
+# Temporary host test executables
+test_mod
+*.dSYM/
+
+# Xcode per-user state
+xcuserdata/
+
+# iOS app build output (IPAs)
+ios/build/
